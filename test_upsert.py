@@ -5,8 +5,9 @@ so that in case of a conflict on the primary key (time), the existing row will b
 """
 
 from sqlalchemy import create_engine, text
+from env_var import ENGINE_CONNECT_KEY
 
-engine = create_engine("postgresql+psycopg2://taqi:taqi123@localhost:5432/weather_db")
+engine = create_engine(ENGINE_CONNECT_KEY)
 
 sample_row = {
     "time": "2026-09-05 12:00:00",

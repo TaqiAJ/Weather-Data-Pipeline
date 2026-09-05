@@ -1,6 +1,7 @@
 from sqlalchemy import create_engine, text
+from env_var import ENGINE_CONNECT_KEY
 
-engine = create_engine("postgresql+psycopg2://taqi:taqi123@localhost:5432/weather_db")
+engine = create_engine(ENGINE_CONNECT_KEY)
 
 create_query = text("""
 CREATE TABLE IF NOT EXISTS hourly_forecast (

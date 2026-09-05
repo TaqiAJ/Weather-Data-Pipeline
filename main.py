@@ -1,6 +1,7 @@
 from extract import fetch_weather_data
 from transform import clean_weather_data
 from load import save_to_sqlite
+from new_load import save_to_postgres
 
 def run_pipeline():
     LAT = 52.52
@@ -13,6 +14,6 @@ def run_pipeline():
     data_frame = clean_weather_data(data)
 
     #Phase 3: Turn the data frame into a SQL database
-    save_to_sqlite(data_frame)
+    save_to_postgres(data_frame)
 
 run_pipeline()
