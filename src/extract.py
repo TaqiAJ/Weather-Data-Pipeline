@@ -1,13 +1,13 @@
-import pandas as pd
-import sqlite3
 import requests
 
-def fetch_weather_data(latitude:float, longitude:float) -> dict:
+
+def fetch_weather_data(latitude: float, longitude: float) -> dict:
+    """Fetch hourly temperature and humidity forecast from Open-Meteo."""
     url = "https://api.open-meteo.com/v1/forecast"
 
     params = {
         "latitude": latitude,
-        "longitude": longitude,                       
+        "longitude": longitude,
         "hourly": "temperature_2m,relative_humidity_2m"
     }
 
@@ -16,9 +16,9 @@ def fetch_weather_data(latitude:float, longitude:float) -> dict:
     if response.status_code == 200:
         raw_data = response.json()
         return raw_data["hourly"]
-        
     else:
-        print(f"Failed GET OP with status code: {response.status_code}")
+        raise RuntimeError(f"Failed GET request with status code: {response.status_code}")
+
 
 # Optional test block (only runs if you execute extract.py directly)
 if __name__ == "__main__":

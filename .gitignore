@@ -1,6 +1,15 @@
-weather_data.db
-venv
-.vscode
-__pycache__
-docker-compose.yml
-env_var.py
+# Secrets — never commit real credentials
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Old SQLite artifacts (no longer used, kept out of git)
+*.db
+
+# Editor/OS clutter
+.vscode/
+.DS_Store
