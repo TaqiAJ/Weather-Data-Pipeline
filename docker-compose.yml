@@ -1,0 +1,16 @@
+version: "3.8"          # format version of docker-compose, just a constant
+services:                # things Docker will run
+  postgres:              # a name you pick for this service
+    image: postgres:16   # tells Docker: download and run official Postgres v16
+    environment:          # these become settings INSIDE the Postgres container
+      POSTGRES_USER: taqi        # pick a username, e.g. taqi
+      POSTGRES_PASSWORD: taqi123    # pick a password, e.g. devpassword
+      POSTGRES_DB: weather_db          # pick a database name, e.g. weather_db
+    ports:
+      - "5432:5432"       # "expose container's port 5432 to your machine's port 5432"
+                           # 5432 is Postgres's default port — this is how your
+                           # Python script will reach it
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # persists data even if container restarts
+volumes:
+  pgdata:                # declares the named volume used above

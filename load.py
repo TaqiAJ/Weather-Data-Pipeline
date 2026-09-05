@@ -1,5 +1,6 @@
 import sqlite3
 import pandas as pd
+import sqlalchemy as sa
 
 def save_to_sqlite(df: pd.DataFrame, db_name: str = "weather_data.db", table_name: str = "hourly_forecast"):
 
