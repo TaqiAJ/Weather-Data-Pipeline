@@ -2,3 +2,4 @@ weather_data.db
 venv
 .vscode
 __pycache__
+docker_compose.yml
